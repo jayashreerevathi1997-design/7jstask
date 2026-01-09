@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 JavaScript Tasks</title>
+    <style id="style1">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .task {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        .task h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        button {
+            padding: 8px 16px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background: #007bff;
+            color: white;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        input, textarea {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .output {
+            background: #e9ecef;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        header {
+            background: #333;
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        footer {
+            background: #333;
+            color: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        section {
+            padding: 15px;
+            margin: 10px 0;
+            background: #e9ecef;
+            border-radius: 8px;
+        }
+        a {
+            color: #007bff;
+            margin: 0 5px;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+        }
+        .highlight-hover:hover {
+            background-color: yellow !important;
+            outline: 2px solid orange;
+        }
+        /* Task 40: Flexbox Layout */
+        .flex-container {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .flex-section {
+            flex: 1;
+            padding: 20px;
+            background: #007bff;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+        }
+        /* Task 48: Sidebar Layout */
+        .sidebar-layout {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .sidebar {
+            width: 150px;
+            background: #333;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .main-content {
+            flex: 1;
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .no-scroll {
+            overflow: hidden;
+            height: 100vh;
+        }
+    </style>
+    <style id="style2">
+        /* Alternate stylesheet for Task 33 */
+    </style>
+</head>
+<body>
+
+<header id="mainHeader">
+    <p>Interactive demonstration of various JavaScript concepts</p>
+</header>
+
+<!-- Task 1: Random Quote -->
+<div class="task">
+    <h3>Task 1: Random Quote on Load</h3>
+    <div id="randomQuote" class="output"></div>
+</div>
+
+<!-- Task 2: Change Text Color on Click -->
+<div class="task">
+    <h3>Task 2: Click to Change Text Color</h3>
+    <p class="colorChange" style="cursor:pointer;">Click me to change my color!</p>
+    <p class="colorChange" style="cursor:pointer;">Click me too!</p>
+    <p class="colorChange" style="cursor:pointer;">And me!</p>
+</div>
+
+<!-- Task 3: Input Click Counter -->
+<div class="task">
+    <h3>Task 3: Input Click Counter</h3>
+    <input type="text" id="clickInput" placeholder="Click me!">
+    <div class="output">Clicks: <span id="clickCount">0</span></div>
+</div>
+
+<!-- Task 4: Current Hour -->
+<div class="task">
+    <h3>Task 4: Current Hour</h3>
+    <div id="currentHour" class="output"></div>
+</div>
+
+<!-- Task 5: Toggle Text Decoration -->
+<div class="task">
+    <h3>Task 5: Toggle Text Decoration</h3>
+    <p id="toggleDecoration">This paragraph's underline can be toggled!</p>
+    <button onclick="toggleTextDecoration()">Toggle Underline</button>
+</div>
+
+<!-- Task 6: Change Last Section Background -->
+<div class="task">
+    <h3>Task 6: Change Last Section Background</h3>
+    <section>Section 1</section>
+    <section>Section 2</section>
+    <section>Section 3 (Last Section)</section>
+    <button onclick="changeLastSectionBg()">Change Last Section Color</button>
+</div>
+
+<!-- Task 7: Count Paragraphs -->
+<div class="task">
+    <h3>Task 7: Total Paragraphs Count</h3>
+    <div id="paragraphCount" class="output"></div>
+</div>
+
+<!-- Task 8: Input Value Length -->
+<div class="task">
+    <h3>Task 8: Real-time Input Length</h3>
+    <input type="text" id="lengthInput" placeholder="Type something...">
+    <div class="output">Length: <span id="inputLength">0</span></div>
+</div>
+
+<!-- Task 9: Hide Last List Item -->
+<div class="task">
+    <h3>Task 9: Hide Last List Item</h3>
+    <ul id="hideList">
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+        <li>Item 4</li>
+    </ul>
+    <button onclick="hideLastItem()">Hide Last Item</button>
+</div>
+
+<!-- Task 10: Browser Window Width -->
+<div class="task">
+    <h3>Task 10: Browser Window Width</h3>
+    <div id="windowWidth" class="output"></div>
+</div>
+
+<!-- Task 11: Change Line Height -->
+<div class="task">
+    <h3>Task 11: Change Line Height</h3>
+    <p id="lineHeightPara">This paragraph has adjustable line height. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    <button onclick="changeLineHeight()">Change Line Height</button>
+</div>
+
+<!-- Task 12: Number Key Detection -->
+<div class="task">
+    <h3>Task 12: Number Key Detection</h3>
+    <input type="text" id="numberInput" placeholder="Press a number key...">
+    <div id="numberMessage" class="output"></div>
+</div>
+
+<!-- Task 13: Change Link Font Style -->
+<div class="task">
+    <h3>Task 13: Change Font Style of Links</h3>
+    <a href="#">Link 1</a>
+    <a href="#">Link 2</a>
+    <a href="#">Link 3</a>
+    <br><br>
+    <button onclick="changeLinkStyle()">Toggle Italic Links</button>
+</div>
+
+<!-- Task 14: Count Radio Buttons -->
+<div class="task">
+    <h3>Task 14: Radio Button Count</h3>
+    <input type="radio" name="demo"> Option 1
+    <input type="radio" name="demo"> Option 2
+    <input type="radio" name="demo2"> Option 3
+    <div id="radioCount" class="output"></div>
+</div>
+
+<!-- Task 15: Toggle Footer Visibility -->
+<div class="task">
+    <h3>Task 15: Toggle Footer Visibility</h3>
+    <button onclick="toggleFooter()">Toggle Footer</button>
+</div>
+
+<!-- Task 16: Disable Form Submission -->
+<div class="task">
+    <h3>Task 16: Disabled Form Submission</h3>
+    <form id="disabledForm">
+        <input type="text" placeholder="Enter name">
+        <button type="submit">Submit (Disabled)</button>
+    </form>
+    <div id="formMessage" class="output"></div>
+</div>
+
+<!-- Task 17: Random Border Color -->
+<div class="task">
+    <h3>Task 17: Random Border Color</h3>
+    <div id="borderDiv" style="width:200px;height:100px;border:5px solid black;display:flex;align-items:center;justify-content:center;">Border Div</div>
+    <button onclick="changeBorderColor()">Random Border Color</button>
+</div>
+
+<!-- Task 18: Current Protocol -->
+<div class="task">
+    <h3>Task 18: Current Protocol</h3>
+    <div id="protocol" class="output"></div>
+</div>
+
+<!-- Task 19: Clear All Textareas -->
+<div class="task">
+    <h3>Task 19: Clear All Textareas</h3>
+    <textarea placeholder="Textarea 1">Some text here</textarea>
+    <textarea placeholder="Textarea 2">More text here</textarea>
+    <br>
+    <button onclick="clearTextareas()">Clear All Textareas</button>
+</div>
+
+<!-- Task 20: Change Text Transform -->
+<div class="task">
+    <h3>Task 20: Change Text Transform</h3>
+    <p id="transformPara">This text can be transformed!</p>
+    <button onclick="changeTextTransform()">Change Transform</button>
+</div>
+
+<!-- Task 21: Change Header Background -->
+<div class="task">
+    <h3>Task 21: Change Header Background</h3>
+    <button onclick="changeHeaderBg()">Change Header Color</button>
+</div>
+
+<!-- Task 22: Count List Items -->
+<div class="task">
+    <h3>Task 22: Total List Items Count</h3>
+    <div id="listItemCount" class="output"></div>
+</div>
+
+<!-- Task 23: Caps Lock Detection -->
+<div class="task">
+    <h3>Task 23: Caps Lock Detection</h3>
+    <input type="text" id="capsInput" placeholder="Type here...">
+    <div id="capsMessage" class="output"></div>
+</div>
+
+<!-- Task 24: Hide All Buttons -->
+<div class="task">
+    <h3>Task 24: Hide All Buttons</h3>
+    <button onclick="hideAllButtons()">Hide All Buttons</button>
+    <button onclick="showAllButtons()" id="showBtn" style="display:none;position:fixed;top:10px;right:10px;z-index:1000;">Show Buttons</button>
+</div>
+
+<!-- Task 25: Double Click Message -->
+<div class="task">
+    <h3>Task 25: Double-Click Detection</h3>
+    <div id="doubleClickMsg" class="output">Double-click anywhere on the page!</div>
+</div>
+
+<!-- Task 26: Lowercase Only Validation -->
+<div class="task">
+    <h3>Task 26: Lowercase Letters Only</h3>
+    <input type="text" id="lowercaseInput" placeholder="Only lowercase letters...">
+    <div id="lowercaseMsg" class="output"></div>
+</div>
+
+<!-- Task 27: Save to localStorage -->
+<div class="task">
+    <h3>Task 27: Save to localStorage</h3>
+    <input type="text" id="saveInput" placeholder="Enter text to save...">
+    <button onclick="saveToStorage()">Save</button>
+    <button onclick="loadFromStorage()">Load</button>
+    <div id="storageOutput" class="output"></div>
+</div>
+
+<!-- Task 28: Count Visible Elements -->
+<div class="task">
+    <h3>Task 28: Visible Elements Count</h3>
+    <button onclick="countVisible()">Count Visible Elements</button>
+    <div id="visibleCount" class="output"></div>
+</div>
+
+<!-- Task 29: Toggle Input Outline -->
+<div class="task">
+    <h3>Task 29: Toggle Input Outline</h3>
+    <input type="text" placeholder="Input 1">
+    <input type="text" placeholder="Input 2">
+    <br><br>
+    <button onclick="toggleOutline()">Toggle Outline</button>
+</div>
+
+<!-- Task 30: Page Visit Counter -->
+<div class="task">
+    <h3>Task 30: Page Visit Counter</h3>
+    <div id="visitCount" class="output"></div>
+</div>
+
+<!-- Task 31: Remove Duplicates -->
+<div class="task">
+    <h3>Task 31: Remove Duplicates from List</h3>
+    <ul id="duplicateList">
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Apple</li>
+        <li>Cherry</li>
+        <li>Banana</li>
+        <li>Date</li>
+    </ul>
+    <button onclick="removeDuplicates()">Remove Duplicates</button>
+</div>
+
+<!-- Task 32: Leap Year Validation -->
+<div class="task">
+    <h3>Task 32: Leap Year Validator</h3>
+    <input type="number" id="yearInput" placeholder="Enter year...">
+    <button onclick="checkLeapYear()">Check</button>
+    <div id="leapYearMsg" class="output"></div>
+</div>
+
+<!-- Task 33: Switch Stylesheets -->
+<div class="task">
+    <h3>Task 33: Switch CSS Styles</h3>
+    <button onclick="switchStylesheet()">Switch Theme</button>
+    <span id="currentTheme" class="output" style="display:inline;margin-left:10px;">Theme: Light</span>
+</div>
+
+<!-- Task 34: Page Visibility Change -->
+<div class="task">
+    <h3>Task 34: Page Visibility Detection</h3>
+    <div id="visibilityMsg" class="output">Switch tabs to see the message change!</div>
+</div>
+
+<!-- Task 35: Form with Required Fields -->
+<div class="task">
+    <h3>Task 35: Form - Disable Submit Until All Fields Filled</h3>
+    <form id="requiredForm">
+        <input type="text" id="reqName" placeholder="Name *" class="required-field">
+        <input type="email" id="reqEmail" placeholder="Email *" class="required-field">
+        <input type="text" id="reqPhone" placeholder="Phone *" class="required-field">
+        <br><br>
+        <button type="submit" id="reqSubmitBtn" disabled style="opacity:0.5;">Submit</button>
+    </form>
+    <div id="reqFormMsg" class="output">Fill all fields to enable submit</div>
+</div>
+
+<!-- Task 36: Replace Text in Paragraphs -->
+<div class="task">
+    <h3>Task 36: Replace Text in All Paragraphs</h3>
+    <p class="replaceable">Original paragraph text 1</p>
+    <p class="replaceable">Original paragraph text 2</p>
+    <p class="replaceable">Original paragraph text 3</p>
+    <input type="text" id="replaceText" placeholder="Enter new text...">
+    <button onclick="replaceAllParagraphs()">Replace All</button>
+</div>
+
+<!-- Task 37: Total Character Count in Textareas -->
+<div class="task">
+    <h3>Task 37: Total Character Count Across Textareas</h3>
+    <textarea class="countable-textarea" placeholder="Type here..."></textarea>
+    <textarea class="countable-textarea" placeholder="And here..."></textarea>
+    <textarea class="countable-textarea" placeholder="And here too..."></textarea>
+    <div id="totalCharCount" class="output">Total Characters: 0</div>
+</div>
+
+<!-- Task 38: Freeze/Unfreeze Scrolling -->
+<div class="task">
+    <h3>Task 38: Freeze/Unfreeze Page Scrolling</h3>
+    <button onclick="toggleScroll()">Toggle Scroll</button>
+    <span id="scrollStatus" class="output" style="display:inline;margin-left:10px;">Scroll: Enabled</span>
+</div>
+
+<!-- Task 39: Warning on Tab Close -->
+<div class="task">
+    <h3>Task 39: Warning Before Closing Tab</h3>
+    <label>
+        <input type="checkbox" id="enableCloseWarning"> Enable close warning
+    </label>
+    <div class="output">Check the box, then try to close this tab</div>
+</div>
+
+<!-- Task 40: CSS Flexbox Layout -->
+<div class="task">
+    <h3>Task 40: Three-Section Flexbox Layout</h3>
+    <div class="flex-container">
+        <div class="flex-section">Section 1</div>
+        <div class="flex-section" style="background:#28a745;">Section 2</div>
+        <div class="flex-section" style="background:#dc3545;">Section 3</div>
+    </div>
+</div>
+
+<!-- Task 41: Toggle Read-Only -->
+<div class="task">
+    <h3>Task 41: Toggle Read-Only State</h3>
+    <input type="text" class="readonly-toggle" value="Edit me if you can!">
+    <input type="text" class="readonly-toggle" value="Try editing this!">
+    <br><br>
+    <button onclick="toggleReadOnly()">Toggle Read-Only</button>
+    <span id="readonlyStatus" class="output" style="display:inline;margin-left:10px;">Editable</span>
+</div>
+
+<!-- Task 42: Convert to camelCase -->
+<div class="task">
+    <h3>Task 42: Convert to camelCase</h3>
+    <input type="text" id="camelInput" placeholder="Enter text (e.g., hello world)">
+    <button onclick="convertToCamelCase()">Convert</button>
+    <div id="camelOutput" class="output"></div>
+</div>
+
+<!-- Task 43: Highlight Elements on Hover -->
+<div class="task">
+    <h3>Task 43: Toggle Highlight on Hover</h3>
+    <div id="hoverArea" style="padding:20px;background:#e9ecef;border-radius:8px;">
+        <p class="hover-item">Hover over me!</p>
+        <p class="hover-item">Hover over me too!</p>
+        <button class="hover-item">Hover this button!</button>
+    </div>
+    <br>
+    <button onclick="toggleHoverHighlight()">Toggle Hover Highlight</button>
+    <span id="hoverStatus" class="output" style="display:inline;margin-left:10px;">Highlight: OFF</span>
+</div>
+
+<!-- Task 44: Internet Connection Status -->
+<div class="task">
+    <h3>Task 44: Internet Connection Status</h3>
+    <div id="connectionStatus" class="output"></div>
+</div>
+
+<!-- Task 45: Select All Text -->
+<div class="task">
+    <h3>Task 45: Select All Text in Input</h3>
+    <input type="text" id="selectAllInput" value="Click the button to select this text!" style="width:300px;">
+    <button onclick="selectAllText()">Select All</button>
+</div>
+
+<!-- Task 46: Count Disabled Elements -->
+<div class="task">
+    <h3>Task 46: Count Disabled Form Elements</h3>
+    <input type="text" disabled placeholder="Disabled input 1">
+    <input type="text" disabled placeholder="Disabled input 2">
+    <input type="text" placeholder="Enabled input">
+    <button disabled>Disabled Button</button>
+    <br><br>
+    <button onclick="countDisabled()">Count Disabled</button>
+    <div id="disabledCount" class="output"></div>
+</div>
+
+<!-- Task 47: Toggle Table Visibility -->
+<div class="task">
+    <h3>Task 47: Toggle Table Visibility</h3>
+    <table class="toggleable-table">
+        <tr><th>Name</th><th>Age</th></tr>
+        <tr><td>John</td><td>25</td></tr>
+        <tr><td>Jane</td><td>30</td></tr>
+    </table>
+    <table class="toggleable-table">
+        <tr><th>Product</th><th>Price</th></tr>
+        <tr><td>Apple</td><td>$1</td></tr>
+        <tr><td>Orange</td><td>$2</td></tr>
+    </table>
+    <button onclick="toggleTables()">Toggle Tables</button>
+</div>
+
+<!-- Task 48: Sidebar Layout -->
+<div class="task">
+    <h3>Task 48: Sidebar Layout using CSS</h3>
+    <div class="sidebar-layout">
+        <div class="sidebar">
+            <h4>Sidebar</h4>
+            <ul style="list-style:none;padding:0;margin-top:10px;">
+                <li>Menu 1</li>
+                <li>Menu 2</li>
+                <li>Menu 3</li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <h4>Main Content Area</h4>
+            <p>This is the main content section that takes up the remaining space.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Task 49: Confirm Before Delete -->
+<div class="task">
+    <h3>Task 49: Confirm Before Deleting</h3>
+    <div id="deletableContent" style="background:#ffc107;padding:15px;border-radius:8px;margin-bottom:10px;">
+        This content can be deleted. Click the button below.
+    </div>
+    <button onclick="confirmDelete()">Delete Content</button>
+    <button onclick="restoreContent()">Restore</button>
+</div>
+
+<!-- Task 50: Change Page Language -->
+<div class="task">
+    <h3>Task 50: Change Page Language Attribute</h3>
+    <select id="langSelect" onchange="changeLanguage()">
+        <option value="en">English (en)</option>
+        <option value="es">Spanish (es)</option>
+        <option value="fr">French (fr)</option>
+        <option value="de">German (de)</option>
+        <option value="ja">Japanese (ja)</option>
+        <option value="zh">Chinese (zh)</option>
+        <option value="ar">Arabic (ar)</option>
+        <option value="hi">Hindi (hi)</option>
+    </select>
+    <div id="currentLang" class="output">Current Language: en</div>
+</div>
+
+<footer id="mainFooter">
+    <p>Footer - Can be toggled with Task 15</p>
+</footer>
+
+<script>
+    // Task 1: Random Quote on Load
+    const quotes = [
+        "The only way to do great work is to love what you do. - Steve Jobs",
+        "Innovation distinguishes between a leader and a follower. - Steve Jobs",
+        "Stay hungry, stay foolish. - Steve Jobs",
+        "Code is like humor. When you have to explain it, it's bad. - Cory House",
+        "First, solve the problem. Then, write the code. - John Johnson",
+        "Experience is the name everyone gives to their mistakes. - Oscar Wilde",
+        "The best error message is the one that never shows up. - Thomas Fuchs",
+        "Simplicity is the soul of efficiency. - Austin Freeman"
+    ];
+    document.getElementById('randomQuote').textContent = quotes[Math.floor(Math.random() * quotes.length)];
+
+    // Task 2: Change Text Color on Click
+    document.querySelectorAll('.colorChange').forEach(p => {
+        p.addEventListener('click', function() {
+            this.style.color = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+        });
+    });
+
+    // Task 3: Input Click Counter
+    let clickCount = 0;
+    document.getElementById('clickInput').addEventListener('click', function() {
+        clickCount++;
+        document.getElementById('clickCount').textContent = clickCount;
+    });
+
+    // Task 4: Current Hour
+    function updateHour() {
+        const now = new Date();
+        document.getElementById('currentHour').textContent = 'Current Hour: ' + now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
+    }
+    updateHour();
+    setInterval(updateHour, 1000);
+
+    // Task 5: Toggle Text Decoration
+    function toggleTextDecoration() {
+        const para = document.getElementById('toggleDecoration');
+        para.style.textDecoration = para.style.textDecoration === 'underline' ? 'none' : 'underline';
+    }
+
+    // Task 6: Change Last Section Background
+    function changeLastSectionBg() {
+        const sections = document.querySelectorAll('section');
+        const lastSection = sections[sections.length - 1];
+        lastSection.style.backgroundColor = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+    }
+
+    // Task 7: Count Paragraphs
+    document.getElementById('paragraphCount').textContent = 'Total Paragraphs: ' + document.querySelectorAll('p').length;
+
+    // Task 8: Real-time Input Length
+    document.getElementById('lengthInput').addEventListener('input', function() {
+        document.getElementById('inputLength').textContent = this.value.length;
+    });
+
+    // Task 9: Hide Last List Item
+    function hideLastItem() {
+        const items = document.querySelectorAll('#hideList li:not([style*="display: none"])');
+        if (items.length > 0) {
+            items[items.length - 1].style.display = 'none';
+        }
+    }
+
+    // Task 10: Browser Window Width
+    function updateWidth() {
+        document.getElementById('windowWidth').textContent = 'Window Width: ' + window.innerWidth + 'px';
+    }
+    updateWidth();
+    window.addEventListener('resize', updateWidth);
+
+    // Task 11: Change Line Height
+    let lineHeights = ['1.5', '2', '2.5', '3', '1'];
+    let lineHeightIndex = 0;
+    function changeLineHeight() {
+        const para = document.getElementById('lineHeightPara');
+        para.style.lineHeight = lineHeights[lineHeightIndex];
+        lineHeightIndex = (lineHeightIndex + 1) % lineHeights.length;
+    }
+
+    // Task 12: Number Key Detection
+    document.getElementById('numberInput').addEventListener('keydown', function(e) {
+        if (e.key >= '0' && e.key <= '9') {
+            document.getElementById('numberMessage').textContent = 'You pressed number: ' + e.key;
+        } else {
+            document.getElementById('numberMessage').textContent = 'Not a number key';
+        }
+    });
+
+    // Task 13: Change Link Font Style
+    let isItalic = false;
+    function changeLinkStyle() {
+        isItalic = !isItalic;
+        document.querySelectorAll('a').forEach(link => {
+            link.style.fontStyle = isItalic ? 'italic' : 'normal';
+        });
+    }
+
+    // Task 14: Count Radio Buttons
+    document.getElementById('radioCount').textContent = 'Total Radio Buttons: ' + document.querySelectorAll('input[type="radio"]').length;
+
+    // Task 15: Toggle Footer Visibility
+    function toggleFooter() {
+        const footer = document.getElementById('mainFooter');
+        footer.style.display = footer.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Task 16: Disable Form Submission
+    document.getElementById('disabledForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('formMessage').textContent = 'Form submission prevented!';
+    });
+
+    // Task 17: Random Border Color
+    function changeBorderColor() {
+        const color = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+        document.getElementById('borderDiv').style.borderColor = color;
+    }
+
+    // Task 18: Current Protocol
+    document.getElementById('protocol').textContent = 'Current Protocol: ' + window.location.protocol;
+
+    // Task 19: Clear All Textareas
+    function clearTextareas() {
+        document.querySelectorAll('textarea').forEach(ta => ta.value = '');
+        updateCharCount();
+    }
+
+    // Task 20: Change Text Transform
+    const transforms = ['uppercase', 'lowercase', 'capitalize', 'none'];
+    let transformIndex = 0;
+    function changeTextTransform() {
+        const para = document.getElementById('transformPara');
+        para.style.textTransform = transforms[transformIndex];
+        transformIndex = (transformIndex + 1) % transforms.length;
+    }
+
+    // Task 21: Change Header Background
+    function changeHeaderBg() {
+        const color = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+        document.getElementById('mainHeader').style.backgroundColor = color;
+    }
+
+    // Task 22: Count List Items
+    document.getElementById('listItemCount').textContent = 'Total List Items: ' + document.querySelectorAll('li').length;
+
+    // Task 23: Caps Lock Detection
+    document.getElementById('capsInput').addEventListener('keyup', function(e) {
+        if (e.getModifierState('CapsLock')) {
+            document.getElementById('capsMessage').textContent = 'Warning: Caps Lock is ON!';
+            document.getElementById('capsMessage').style.color = 'red';
+        } else {
+            document.getElementById('capsMessage').textContent = 'Caps Lock is OFF';
+            document.getElementById('capsMessage').style.color = 'green';
+        }
+    });
+
+    // Task 24: Hide All Buttons
+    function hideAllButtons() {
+        document.querySelectorAll('button:not(#showBtn)').forEach(btn => btn.style.display = 'none');
+        document.getElementById('showBtn').style.display = 'block';
+    }
+    function showAllButtons() {
+        document.querySelectorAll('button').forEach(btn => btn.style.display = 'inline-block');
+        document.getElementById('showBtn').style.display = 'none';
+    }
+
+    // Task 25: Double-Click Message
+    document.addEventListener('dblclick', function() {
+        document.getElementById('doubleClickMsg').textContent = 'Double-click detected at ' + new Date().toLocaleTimeString();
+    });
+
+    // Task 26: Lowercase Only Validation
+    document.getElementById('lowercaseInput').addEventListener('input', function() {
+        const value = this.value;
+        if (/^[a-z]*$/.test(value)) {
+            document.getElementById('lowercaseMsg').textContent = 'Valid (lowercase only)';
+            document.getElementById('lowercaseMsg').style.color = 'green';
+        } else {
+            document.getElementById('lowercaseMsg').textContent = 'Invalid! Only lowercase letters allowed';
+            document.getElementById('lowercaseMsg').style.color = 'red';
+            this.value = value.replace(/[^a-z]/g, '');
+        }
+    });
+
+    // Task 27: Save to localStorage
+    function saveToStorage() {
+        const value = document.getElementById('saveInput').value;
+        localStorage.setItem('savedText', value);
+        document.getElementById('storageOutput').textContent = 'Saved: ' + value;
+    }
+    function loadFromStorage() {
+        const value = localStorage.getItem('savedText') || 'Nothing saved yet';
+        document.getElementById('storageOutput').textContent = 'Loaded: ' + value;
+        document.getElementById('saveInput').value = value !== 'Nothing saved yet' ? value : '';
+    }
+
+    // Task 28: Count Visible Elements
+    function countVisible() {
+        const allElements = document.body.querySelectorAll('*');
+        let visibleCount = 0;
+        allElements.forEach(el => {
+            const style = window.getComputedStyle(el);
+            if (style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0') {
+                visibleCount++;
+            }
+        });
+        document.getElementById('visibleCount').textContent = 'Visible Elements: ' + visibleCount;
+    }
+
+    // Task 29: Toggle Input Outline
+    let outlineOn = false;
+    function toggleOutline() {
+        outlineOn = !outlineOn;
+        document.querySelectorAll('input').forEach(input => {
+            input.style.outline = outlineOn ? '3px solid #007bff' : 'none';
+        });
+    }
+
+    // Task 30: Page Visit Counter
+    let visits = parseInt(localStorage.getItem('pageVisits') || '0') + 1;
+    localStorage.setItem('pageVisits', visits);
+    document.getElementById('visitCount').textContent = 'Page Visits: ' + visits;
+
+    // Task 31: Remove Duplicates
+    function removeDuplicates() {
+        const list = document.getElementById('duplicateList');
+        const items = list.querySelectorAll('li');
+        const seen = new Set();
+        items.forEach(item => {
+            if (seen.has(item.textContent)) {
+                item.remove();
+            } else {
+                seen.add(item.textContent);
+            }
+        });
+    }
+
+    // Task 32: Leap Year Validation
+    function checkLeapYear() {
+        const year = parseInt(document.getElementById('yearInput').value);
+        if (isNaN(year)) {
+            document.getElementById('leapYearMsg').textContent = 'Please enter a valid year';
+            return;
+        }
+        const isLeap = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+        document.getElementById('leapYearMsg').textContent = year + (isLeap ? ' is a Leap Year!' : ' is NOT a Leap Year');
+        document.getElementById('leapYearMsg').style.color = isLeap ? 'green' : 'red';
+    }
+
+    // Task 33: Switch Stylesheets
+    let darkTheme = false;
+    function switchStylesheet() {
+        darkTheme = !darkTheme;
+        const style2 = document.getElementById('style2');
+        if (darkTheme) {
+            style2.textContent = `
+                body { background: #1a1a2e; color: #eee; }
+                .task { background: #16213e; border-color: #0f3460; }
+                .task h3 { color: #e94560; }
+                .output { background: #0f3460; color: #eee; }
+                header, footer { background: #0f3460; }
+                button { background: #e94560; }
+                button:hover { background: #c73e54; }
+                input, textarea { background: #16213e; color: #eee; border-color: #0f3460; }
+                section { background: #0f3460; color: #eee; }
+                .sidebar { background: #0f3460; }
+                .main-content { background: #16213e; color: #eee; }
+                table, th, td { border-color: #0f3460; color: #eee; }
+            `;
+            document.getElementById('currentTheme').textContent = 'Theme: Dark';
+        } else {
+            style2.textContent = '';
+            document.getElementById('currentTheme').textContent = 'Theme: Light';
+        }
+    }
+
+    // Task 34: Page Visibility Change
+    document.addEventListener('visibilitychange', function() {
+        const msg = document.getElementById('visibilityMsg');
+        if (document.hidden) {
+            msg.textContent = 'Page is now HIDDEN (tab switched)';
+        } else {
+            msg.textContent = 'Welcome back! Page is now VISIBLE - ' + new Date().toLocaleTimeString();
+        }
+    });
+
+    // Task 35: Form - Disable Submit Until All Fields Filled
+    const requiredFields = document.querySelectorAll('.required-field');
+    const reqSubmitBtn = document.getElementById('reqSubmitBtn');
+
+    function checkRequiredFields() {
+        let allFilled = true;
+        requiredFields.forEach(field => {
+            if (field.value.trim() === '') {
+                allFilled = false;
+            }
+        });
+        reqSubmitBtn.disabled = !allFilled;
+        reqSubmitBtn.style.opacity = allFilled ? '1' : '0.5';
+        document.getElementById('reqFormMsg').textContent = allFilled ? 'All fields filled! Ready to submit.' : 'Fill all fields to enable submit';
+        document.getElementById('reqFormMsg').style.color = allFilled ? 'green' : '#333';
+    }
+
+    requiredFields.forEach(field => {
+        field.addEventListener('input', checkRequiredFields);
+    });
+
+    document.getElementById('requiredForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('reqFormMsg').textContent = 'Form submitted successfully!';
+        document.getElementById('reqFormMsg').style.color = 'green';
+    });
+
+    // Task 36: Replace Text in All Paragraphs
+    function replaceAllParagraphs() {
+        const newText = document.getElementById('replaceText').value;
+        if (newText.trim() === '') {
+            alert('Please enter replacement text');
+            return;
+        }
+        document.querySelectorAll('.replaceable').forEach(p => {
+            p.textContent = newText;
+        });
+    }
+
+    // Task 37: Total Character Count Across Textareas
+    function updateCharCount() {
+        let total = 0;
+        document.querySelectorAll('.countable-textarea').forEach(ta => {
+            total += ta.value.length;
+        });
+        document.getElementById('totalCharCount').textContent = 'Total Characters: ' + total;
+    }
+
+    document.querySelectorAll('.countable-textarea').forEach(ta => {
+        ta.addEventListener('input', updateCharCount);
+    });
+
+    // Task 38: Freeze/Unfreeze Scrolling
+    let scrollFrozen = false;
+    function toggleScroll() {
+        scrollFrozen = !scrollFrozen;
+        document.body.classList.toggle('no-scroll', scrollFrozen);
+        document.getElementById('scrollStatus').textContent = 'Scroll: ' + (scrollFrozen ? 'Disabled' : 'Enabled');
+        document.getElementById('scrollStatus').style.color = scrollFrozen ? 'red' : 'green';
+    }
+
+    // Task 39: Warning on Tab Close
+    document.getElementById('enableCloseWarning').addEventListener('change', function() {
+        if (this.checked) {
+            window.onbeforeunload = function(e) {
+                e.preventDefault();
+                e.returnValue = '';
+                return '';
+            };
+        } else {
+            window.onbeforeunload = null;
+        }
+    });
+
+    // Task 40: CSS Flexbox - Already handled in CSS
+
+    // Task 41: Toggle Read-Only
+    let isReadOnly = false;
+    function toggleReadOnly() {
+        isReadOnly = !isReadOnly;
+        document.querySelectorAll('.readonly-toggle').forEach(input => {
+            input.readOnly = isReadOnly;
+            input.style.backgroundColor = isReadOnly ? '#e9ecef' : 'white';
+        });
+        document.getElementById('readonlyStatus').textContent = isReadOnly ? 'Read-Only' : 'Editable';
+        document.getElementById('readonlyStatus').style.color = isReadOnly ? 'red' : 'green';
+    }
+
+    // Task 42: Convert to camelCase
+    function convertToCamelCase() {
+        const input = document.getElementById('camelInput').value;
+        const camelCase = input
+            .toLowerCase()
+            .replace(/[^a-zA-Z0-9]+(.)/g, (match, chr) => chr.toUpperCase());
+        document.getElementById('camelOutput').textContent = 'camelCase: ' + camelCase;
+    }
+
+    // Task 43: Highlight Elements on Hover
+    let hoverHighlightEnabled = false;
+    function toggleHoverHighlight() {
+        hoverHighlightEnabled = !hoverHighlightEnabled;
+        document.querySelectorAll('.hover-item').forEach(item => {
+            if (hoverHighlightEnabled) {
+                item.classList.add('highlight-hover');
+            } else {
+                item.classList.remove('highlight-hover');
+            }
+        });
+        document.getElementById('hoverStatus').textContent = 'Highlight: ' + (hoverHighlightEnabled ? 'ON' : 'OFF');
+        document.getElementById('hoverStatus').style.color = hoverHighlightEnabled ? 'green' : 'red';
+    }
+
+    // Task 44: Internet Connection Status
+    function updateConnectionStatus() {
+        const status = document.getElementById('connectionStatus');
+        if (navigator.onLine) {
+            status.textContent = 'Online - Connected to the internet';
+            status.style.color = 'green';
+        } else {
+            status.textContent = 'Offline - No internet connection!';
+            status.style.color = 'red';
+        }
+    }
+    updateConnectionStatus();
+    window.addEventListener('online', updateConnectionStatus);
+    window.addEventListener('offline', updateConnectionStatus);
+
+    // Task 45: Select All Text
+    function selectAllText() {
+        const input = document.getElementById('selectAllInput');
+        input.select();
+        input.setSelectionRange(0, input.value.length);
+    }
+
+    // Task 46: Count Disabled Elements
+    function countDisabled() {
+        const disabledElements = document.querySelectorAll(':disabled');
+        document.getElementById('disabledCount').textContent = 'Disabled Elements: ' + disabledElements.length;
+    }
+
+    // Task 47: Toggle Table Visibility
+    let tablesVisible = true;
+    function toggleTables() {
+        tablesVisible = !tablesVisible;
+        document.querySelectorAll('.toggleable-table').forEach(table => {
+            table.style.display = tablesVisible ? 'table' : 'none';
+        });
+    }
+
+    // Task 48: Sidebar Layout - Already handled in CSS
+
+    // Task 49: Confirm Before Delete
+    let deletedContent = '';
+    function confirmDelete() {
+        const contentDiv = document.getElementById('deletableContent');
+        if (contentDiv.innerHTML === '') {
+            alert('Content already deleted!');
+            return;
+        }
+        if (confirm('Are you sure you want to delete this content?')) {
+            deletedContent = contentDiv.innerHTML;
+            contentDiv.innerHTML = '';
+            contentDiv.style.background = '#dc3545';
+            contentDiv.textContent = 'Content deleted!';
+        }
+    }
+    function restoreContent() {
+        if (deletedContent) {
+            const contentDiv = document.getElementById('deletableContent');
+            contentDiv.innerHTML = deletedContent;
+            contentDiv.style.background = '#ffc107';
+            deletedContent = '';
+        }
+    }
+
+    // Task 50: Change Page Language
+    function changeLanguage() {
+        const lang = document.getElementById('langSelect').value;
+        document.getElementById('htmlRoot').setAttribute('lang', lang);
+        document.getElementById('currentLang').textContent = 'Current Language: ' + lang;
+    }
+</script>
+
+</body>
+</html>
